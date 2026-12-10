@@ -1,0 +1,80 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Catalan multiplicity in the Boolean lattice incidence spectrum},pdfauthor={Iliya Ravesh}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Catalan multiplicity in the Boolean lattice incidence spectrum}
+\author{Iliya Ravesh}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(C_n\) be the matrix of subset inclusion on the Boolean lattice of subsets of an \(n\)-element set. For every \(m\ge 1\), we prove that the multiplicity of the eigenvalue \(2\) of \(C_{2m}+C_{2m}^{\mathsf T}\) is the \(m\)-th Catalan number. This answers Question~2 of MathOverflow 369515. The proof identifies the eigenspace with the common fixed space of the two incidence operators, then computes its dimension using the operators that add or remove one element.
+\end{abstract}
+
+\section{Statement}
+
+For subsets \(A,B\subseteq[n]\), define \((C_n)_{B,A}=1\) if \(B\subseteq A\), and \((C_n)_{B,A}=0\) otherwise. Write \(M_n=C_n+C_n^{\mathsf T}\). Marczinzik observed that the multiplicities of the root \(2\) of the characteristic polynomials of \(M_2,M_4,\ldots,M_{12}\) are \(1,2,5,14,42,132\) and asked whether this sequence continues to be Catalan \cite{mo}.
+
+\begin{theorem}
+For \(m\ge1\), the largest power of \(x-2\) dividing \(\det(xI-M_{2m})\) in \(\mathbb Q[x]\) is
+\[
+\binom{2m}{m}-\binom{2m}{m-1}=\frac{1}{m+1}\binom{2m}{m}.
+\]
+\end{theorem}
+
+\section{Identification of the eigenspace}
+
+\begin{lemma}
+Let \(S,P\) be real square matrices satisfying \(S^{\mathsf T}=S\), \(S^2=I\), \(P^2=P\), and \(P^{\mathsf T}=SPS\). The eigenspace of \(S(3P-I)\) at \(2\) is the common fixed space of \(S\) and \(P\).
+\end{lemma}
+
+\begin{proof}
+Assume \(S(3P-I)v=2v\) and put \(w=Pv\). Multiplying by \(S\) gives \(3w=(I+2S)v\). Since \((2S-I)(I+2S)=3I\), we have \(v=(2S-I)w\). Applying \(P\) and using \(Pw=w\) gives \(PSw=w\), so \(P^{\mathsf T}w=Sw\). Thus
+\[
+\langle w,Sw\rangle=\langle w,P^{\mathsf T}w\rangle
+=\langle Pw,w\rangle=\lVert w\rVert^2.
+\]
+The matrix \(S\) is orthogonal, hence \(\lVert Sw-w\rVert^2=0\) and \(v=w=Sw\). The converse follows by evaluating \(S(3P-I)\) on a common fixed vector.
+\end{proof}
+
+Use the orthonormal basis \(e_A\), indexed by subsets, to identify the ambient real space with \((\mathbb R^2)^{\otimes n}\). The tensor factor at position \(i\) is the second standard basis vector exactly when \(i\in A\). Set
+\[
+U=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+C=C_n=U^{\otimes n},\qquad S=J^{\otimes n},\qquad R=SC .
+\]
+The identity for \(C\) follows by applying \(U\) independently in every factor. Now let \(n=2m\). The identities \(J^2=(JU)^3=-I\) give \(S^2=R^3=I\), and \(J^{\mathsf T}=-J\) gives \(S^{\mathsf T}=S\). Also \(JU^{-1}J^{-1}=U^{\mathsf T}\), so \(SR=C\) and \(SR^{-1}=C^{\mathsf T}\).
+
+With \(P=(I+R+R^2)/3\), we have \(P^2=P\) and
+\[
+M_n=S(R+R^{-1})=S(3P-I).
+\]
+Transposing the last expression and using the symmetry of \(M_n\) gives \(P^{\mathsf T}=SPS\). The lemma applies. A vector fixed by \(P\) is fixed by \(R\), since \(RP=P\). Consequently a \(2\)-eigenvector is fixed by both \(C=SR\) and \(C^{\mathsf T}=SR^{-1}\). Conversely, any common fixed vector of the two incidence operators is a \(2\)-eigenvector.
+
+\section{Dimension of the common fixed space}
+
+On subset basis vectors, define
+\[
+ E e_A=\sum_{a\in A}e_{A\setminus\{a\}},\qquad
+ F e_A=\sum_{b\notin A}e_{A\cup\{b\}}.
+\]
+Then \(F=E^{\mathsf T}\). Each way of removing \(j\) distinct elements contributes \(j!\) times to \(E^j e_A\), so \(C=\exp(E)\) and \(C^{\mathsf T}=\exp(F)\), with both exponentials finite. Since \(E\) is nilpotent, \(\exp(E)-I=E Q(E)\) for a polynomial \(Q\) with \(Q(0)=1\). The operator \(Q(E)\) is invertible and commutes with \(E\). The same argument applies to \(F\). Thus the common fixed space is \(\ker E\cap\ker F\).
+
+Let \(V_j\) be the span of the subsets of size \(j\). On \(V_j\), the commutator \(EF-FE\) is multiplication by \(n-2j\). Indeed, the terms that exchange one element of a set for another occur in both compositions and cancel. The diagonal terms in \(EF\) and \(FE\) contribute \(n-j\) and \(j\), respectively. A common kernel vector is therefore supported in \(V_m\). Moreover, for \(v\in V_j\),
+\[
+\lVert Fv\rVert^2-\lVert Ev\rVert^2=(n-2j)\lVert v\rVert^2.
+\]
+On \(V_m\) this shows that \(Ev=0\) implies \(Fv=0\). On \(V_{m-1}\) it shows that \(F\) is injective. The restriction \(E\colon V_m\to V_{m-1}\), whose adjoint is that restriction of \(F\), is therefore surjective. It follows that the \(2\)-eigenspace has dimension \(\binom{2m}{m}-\binom{2m}{m-1}\). The real symmetric matrix \(M_{2m}\) is diagonalizable, so this dimension gives the multiplicity of the root \(2\), which is unchanged upon extending coefficients from \(\mathbb Q\) to \(\mathbb R\). This proves the theorem.
+
+\section{Formal verification and AI disclosure}
+
+The accompanying Lean file verifies Lemma~2 for arbitrary finite real matrices. Lean 4.33.1 reports propositional extensionality, classical choice, and quotient soundness as its axioms. The tensor identities and the dimension calculation are established in the mathematical proof above. This preprint addresses Question~2. The questions about the complete rational factorization and the multiplicity of \(3\) in odd rank are outside its scope. OpenAI Codex developed the argument, formalized the lemma, and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{mo} Ren\'e Marczinzik, \emph{Factorisation of a polynomial from the Boolean algebra}, MathOverflow, question 369515. \url{https://mathoverflow.net/questions/369515}
+\end{thebibliography}
+\end{document}
