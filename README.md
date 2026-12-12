@@ -19,3 +19,7 @@ lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=
 ```
 
 The project pins Lean 4.33.1 and Mathlib. Run `pdflatex Manuscript.tex` twice to rebuild the PDF. OpenAI Codex developed the argument, formalized the matrix lemma, and drafted the preprint.
+
+## Scope of the extended check
+
+The theorem `incidence_step` now derives the projection identities and identifies the eigenspace at 2 with the joint fixed space of the incidence matrix and its transpose, assuming the four displayed matrix identities in its signature. The tensor construction and the Catalan dimension calculation remain in the manuscript. This addresses the multiplicity question and leaves the distinct irreducible factor count in Question 1 unresolved. OpenAI Codex assisted with the extension.

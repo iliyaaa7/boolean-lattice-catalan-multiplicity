@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Abel
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
@@ -76,4 +77,50 @@ theorem eigen_two_eq_common_fixed_vectors
 
 #print axioms eigen_two_eq_common_fixed_vectors
 
+/-- The even-degree tensor identities suffice to identify the eigenspace. -/
+theorem incidence_step (C S R : Matrix ι ι ℝ) (hS : S * S = 1) (ht : Sᵀ = S)
+    (hR : R * R * R = 1) (hc : S * R = C) (hd : S * (R * R) = Cᵀ)
+    (v : ι → ℝ) :
+    (C + Cᵀ) *ᵥ v = (2 : ℝ) • v ↔ C *ᵥ v = v ∧ Cᵀ *ᵥ v = v := by
+  let P := (1/3 : ℝ) • (1 + R + R * R)
+  have rp : R * P = P := by
+    unfold P
+    rw [mul_smul_comm, mul_add, mul_add, mul_one, ← mul_assoc, hR]
+    congr 1
+    abel
+  have pp : P * P = P := by
+    change ((1/3 : ℝ) • (1 + R + R * R)) * P = P
+    rw [smul_mul_assoc, add_mul, add_mul, one_mul, mul_assoc, rp, rp]
+    ext i j
+    simp only [Matrix.smul_apply, smul_eq_mul, Matrix.add_apply]
+    ring
+  have pt : Pᵀ = S * P * S := by
+    have a : Rᵀ = Cᵀ * S := by rw [← hc, transpose_mul, ht, mul_assoc, hS, mul_one]
+    have b : (R * R)ᵀ = C * S := by
+      calc
+        _ = (S * (R * R))ᵀ * S := by symm; rw [transpose_mul,ht,mul_assoc,hS,mul_one]
+        _ = _ := by rw [hd,transpose_transpose]
+    unfold P
+    rw [transpose_smul,transpose_add,transpose_add,transpose_one,a,b,mul_smul_comm,
+      smul_mul_assoc,mul_add,mul_add,mul_one,hc,hd,add_mul,add_mul,hS]
+    congr 1
+    abel
+  have mat : S * ((3 : ℝ) • P - 1) = C + Cᵀ := by
+    unfold P
+    rw [smul_smul,show (3 : ℝ) * (1/3) = 1 by norm_num,one_smul,mul_sub,
+      mul_add,mul_add,mul_one,hc,hd]
+    abel
+  constructor
+  · intro hv
+    rw [← mat] at hv
+    obtain ⟨sv,pv⟩ := (eigen_two_eq_common_fixed_vectors S P hS ht pp pt v).mp hv
+    have rv : R *ᵥ v = v := by
+      calc
+        _ = R *ᵥ (P *ᵥ v) := by rw [pv]
+        _ = v := by rw [mulVec_mulVec,rp,pv]
+    rw [← hd,← hc,← mulVec_mulVec,← mulVec_mulVec,← mulVec_mulVec,rv,rv,sv]
+    exact ⟨rfl,rfl⟩
+  · rintro ⟨a,b⟩
+    rw [add_mulVec,a,b,two_smul]
+#print axioms incidence_step
 end MO369515
