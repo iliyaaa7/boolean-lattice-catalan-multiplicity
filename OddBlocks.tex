@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Arithmetic separation of odd Pascal blocks\\in the Boolean incidence spectrum}
+\author{Iliya Ravesh}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We separate the nonzero spectra of the two interchange signs across
+all odd symmetric powers by reduction at 2. In degrees $3\bmod 4$ we
+compute the valuations of every nonzero positive-sign eigenvalue
+after translation by 3. In particular, 3 never occurs in these degrees.
+We also give a finite factor-count computation. The unrestricted
+factor-count and odd Catalan questions remain open here.
+\end{abstract}
+
+\section{The blocks}
+Set $U=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$,
+$C=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and write
+$G_d=\operatorname{Sym}^d G$ on products of column vectors.
+The inclusion matrix of the Boolean lattice is $U^{\otimes n}$ in
+binary order. The characteristic polynomial of its sum with its
+transpose is
+\[
+ \prod_{k=0}^{\lfloor n/2\rfloor}\det(XI-A_{n-2k})^{\binom nk-\binom n{k-1}},
+ \quad A_d=U_d+(U^\top)_d,\quad
+ (A_d)_{ij}=\binom ji+\binom{d-j}{d-i}.
+\]
+Here $0\le i,j\le d$ and out-of-range binomials vanish. Indeed,
+multiplication $V\otimes\operatorname{Sym}^e V\to\operatorname{Sym}^{e+1} V$
+for $V=\Q^2$, $e\ge1$, has kernel isomorphic to
+$\det V\otimes\operatorname{Sym}^{e-1}V$ by
+$(u\wedge v)\otimes f\mapsto u\otimes vf-v\otimes uf$
+(injectivity follows on taking a basis, then count dimensions).
+Iteration gives the exponents by Pascal's rule, since both shears have
+determinant one. We use the \emph{intrinsic} sign $s=\pm1$ of $C_d$,
+which commutes with $A_d$ because $CUC=U^\top$.
+On the above constituent the original complement has an extra
+factor $(-1)^k$.
+
+\begin{theorem}
+For odd $d,e$, no nonzero eigenvalue of $A_d$ of sign $+$ occurs
+in $A_e$ of sign $-$. In the algebraic closure of $\Q_2$, for each
+nonzero eigenvalue $\alpha$ the quantity $(\alpha-3)/2$ is integral
+and reduces to $0$ for sign $+$ and $1$ for sign $-$.
+\end{theorem}
+
+\section{Compression and reduction}
+Put $d=2m+1$, $I=\{0\le j\le d:j\equiv m\bmod3\}$, $L=|I|$,
+$D=(-3)^m$. Write $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$
+and $R=JU$. Since $JU^\top=-R^{-1}$, we have
+$A_d=-J_d(R_d-R_d^{-1})$.
+Let $z^2=-3$, $\lambda=(1+z)/2$, $v=(1,-\lambda)^\top$ and $w=Cv$.
+In this basis $R$ is diagonal with entries $\lambda,\lambda^{-1}$,
+and $JC=z^{-1}T$ where $T=\left(\begin{smallmatrix}1&-2\\2&-1\end{smallmatrix}\right)$.
+On $e_j=v^{d-j}w^j$ the eigenvalue of $R_d$ is $\lambda^{d-2j}$.
+It is $\lambda$ on $I$, $\lambda^{-1}$ on $d-I$ and $-1$ elsewhere.
+
+Use $e_j+s e_{d-j}$ for $j\in I$ and one index from each remaining
+pair outside $I\cup(d-I)$. The remaining columns vanish. On the
+first columns $R_d-R_d^{-1}$ gives $z(e_j-s e_{d-j})$.
+Using $J_d=(JC)_d C_d$ gives the sign characteristic polynomial
+\[
+ X^{m+1-L}\det(XI_L-H_s),\qquad
+ (H_s)_{ij}=\frac{s(T_d)_{ij}-(T_d)_{i,d-j}}{D}\quad(i,j\in I).
+\]
+Define $B_s=D(H_s-3I_L)/2$. To calculate its columns, use
+\[
+ (T_d)_{ij}=(-1)^j[t^i](1+2t)^{d-j}(2+t)^j .
+\]
+Each term contains at least $|i-j|$ powers of 2, with further
+powers in increments of two. On $I\times I$ only the diagonal
+survives modulo 8, with value $(-1)^j$ since $4j(d-j)$ vanishes
+modulo 8. For the reflected column $i-(d-j)\equiv-1\bmod3$,
+so only offsets $-1,2$ survive. Thus $B_s$ is integral and column $j$
+is the sum of the following entries modulo 4, omitting invalid rows:
+\[
+\begin{array}{c|c}
+\text{row}&\text{entry}\\ \hline
+j &(s(-1)^j-3D)/2\\
+h(j)=d-1-j &-(-1)^{d-j}(d-j)\\
+k(j)=d+2-j &-2(-1)^{d-j}\binom j2
+\end{array}
+\]
+On even indices $h$ is an involution. Modulo 2, $B_+$ acts there by
+identity plus this involution, and $B_-$ by the involution.
+On odd indices the actions are zero and identity respectively.
+Thus $B_+^2=0$ and $B_-^2=I_L$ modulo 2.
+Both $H_s$ reduce to identity, so the displayed zero multiplicities
+are exact. Since $D$ is odd, the monic polynomials of $B_s/D$ reduce
+to $X^L$ and $(X+1)^L$. Reducing their roots proves Theorem 1.
+\hfill$\square$
+
+\begin{corollary}
+Let $g_{d,s}$ be the characteristic polynomial of $A_d$ in sign $s$
+with all powers of $X$ removed. Write $\operatorname{rad}$ for the
+monic squarefree part. For odd $d\ge5$ put
+\[
+ q_{d,s}=\frac{\operatorname{rad} g_{d,s}}
+ {\gcd(\operatorname{rad} g_{d,s},
+       \prod_{1\le e<d,\ e\ {\rm odd}}g_{e,s})}.
+\]
+Each $q_{d,s}$ is nonconstant. The odd rank factor count equals
+$n+1$ for every odd $n$ if and only if both $q_{d,s}$ are irreducible
+for every odd $d\ge5$.
+\end{corollary}
+\begin{proof}
+For $d\ge9$ the companion note \emph{Two new rational factors at
+each parity step} locates an eigenvalue of each global complement
+sign outside the previous spectral interval. Only the top block
+can supply it, and on that block the signs are intrinsic. For $d=5,7$
+this follows directly from the determinants. By Theorem 1 only
+earlier blocks of the same intrinsic sign can remove a nonzero
+factor. Zero already occurs at degree 3. Thus the increment in
+the count is the sum of the two factor counts of $q_{d,s}$, each at
+least one. The initial odd counts are two and four.
+\end{proof}
+
+\section{A restriction on the eigenvalue 3}
+\begin{theorem}
+Suppose $d\equiv3\bmod4$. Let $r$ count the multiples of 4 in $I$.
+Among the $L$ nonzero sign-$+$ eigenvalues $\alpha$ counted with
+multiplicity, exactly $2r$ have $v_2(\alpha-3)=3/2$ and the others
+have $v_2(\alpha-3)=2$, with $v_2(2)=1$. In particular 3 occurs
+in neither sign.
+\end{theorem}
+\begin{proof}
+Now $D\equiv5\bmod8$. Group indices by residue modulo 4. The map
+$h$ exchanges classes 0 and 2, and permutes class 1. The map $k$
+exchanges classes 2 and 3. Thus the indices outside class 1 split
+into triples $(j,h(j),k(h(j)))$ with $j$ of class 0.
+The column formula gives $B=B_+$ modulo 4 as a direct sum of
+$2$ times a permutation on class 1 and $r$ copies of
+\[
+ E=\begin{pmatrix}1&1&0\\3&1&2\\0&2&0\end{pmatrix}.
+\]
+In particular $Bx\equiv0\bmod4$ forces $x\equiv0\bmod2$ by the
+three row equations. For the sharper assertion, write $B=B_0+4F$
+with $B_0$ the indicated integer direct sum. As $\det E=-4$ and
+all its two-rowed minors are even, $2B_0^{-1}$ is integral.
+Factoring $B=B_0(I+4B_0^{-1}F)$ shows $2B^{-1}$ is integral at 2.
+Hence every eigenvalue of $B$ has valuation at most one.
+
+Also $B^2/2$ is integral and reduces modulo 2 to zero on class 1
+and to the three by three matrix with zeros on the diagonal and
+ones elsewhere on each triple. The latter is idempotent of rank two.
+Thus exactly $2r$ eigenvalues of $B$ have valuation $1/2$, and all
+others have larger valuation. Since $v_2(\det B)=L-r$, every
+remaining valuation must be one. Translating back gives the claim,
+and Theorem 1 treats sign $-$.
+\end{proof}
+
+Consequently the multiplicity of 3 at rank $2n+1$ equals
+$\binom{2n+1}n-\binom{2n+1}{n-1}=\operatorname{Cat}_{n+1}$
+plus contributions only from sign $+$ in degrees $4j+1$ with $j\ge1$.
+The first term comes from $A_1$. For the factor question, even
+within one intrinsic sign the results do not establish irreducibility.
+
+\begin{theorem}
+Suppose $d\equiv1\bmod4$. Every nonzero positive-sign eigenvalue
+satisfies $v_2(\alpha-3)>3/2$, with $v_2(0)=+\infty$.
+For $d>1$ the multiplicity of 3 in $A_d$ is at most
+$\lfloor m/6\rfloor$.
+\end{theorem}
+\begin{proof}
+In even then odd index order put
+$B_+=\left(\begin{smallmatrix}M&2P\\2Q&2W\end{smallmatrix}\right)$.
+Here $D\equiv1\bmod8$. On even indices $M$ is congruent modulo 4
+to $3I$ plus the permutation $h$ weighted by $+1$ on class 0
+and $-1$ on class 2. The weights commute with $h$.
+Thus $M$ and $M^2/2$ both reduce to $N=I+h$ modulo 2,
+where $N^2=0$. It follows that $B_+^2/2$ reduces to
+\[
+ Z=\begin{pmatrix}N&NP\\QN&0\end{pmatrix}.
+\]
+Over the residue field $Z^2$ has only one possibly nonzero block,
+$NPQN$ at top left, whose square vanishes. This proves the strict
+valuation inequality. In particular the $2r$ roots with valuation
+$3/2$ in Theorem 2 cannot occur in any of these degrees.
+
+Assume $d>1$ and $B_+x=0$ for an integer vector. Modulo 2 its
+even coordinates are $h$-invariant. The odd rows modulo 4, divided
+by two, determine all odd coordinates modulo 2 from the even ones:
+$W$ reduces to identity plus a map from class 3 to class 1
+vanishing on class 1, by the column formula.
+The unique fixed even index is $m$. If $m\equiv2\bmod4$ its row
+reads $2x_m=0\bmod4$. If $m\equiv0\bmod4$ then $m\ge4$ and its row
+reads $2x_{m+3}=0\bmod4$, while row $m+3$ reads
+$2x_{m+3}+2x_m=0\bmod4$. Thus $x_m$ is even in either case.
+There are precisely $\lfloor m/6\rfloor$ nonfixed even pairs
+$m\pm6j$. Projection of the rational kernel onto one coordinate per
+pair is injective: otherwise clear denominators and divide out the
+common power of two to contradict the preceding congruences.
+Finally $A_d$ is diagonalizable, being the restriction of a real
+symmetric tensor sum to symmetric tensors. At a nonzero eigenvalue
+the compressed kernel lifts uniquely through the zero columns.
+\end{proof}
+
+\section{A finite check through rank 1000}
+The following computation extends the rank-801 calculation by @sunidhiashtekar reported
+on the Left to Solve desk for MO-369515, using the same
+modular degree test. Start with the four distinct factors for odd
+ranks through 3 and the five for even ranks through 4:
+\[
+\begin{array}{c|l}
+ 1,3 & X,\ X-1,\ X-3,\ X-7\\
+ 0,2,4 & X-2,\ X-1,\ X+1,\ X^2-5X+2,\ X^2-11X+2 .
+\end{array}
+\]
+These follow directly by taking the small determinants.
+For odd $d\ge5$ remove the indicated zero powers and one $X-1$
+in sign $-$ (the vector $x^d-y^d$ has eigenvalue 1).
+For even $d=2m\ge6$, put $P=(I+R_d+R_d^2)/3$.
+Then $A_d=J_d(3P-I)$, with $J_d$ an involution and $P$ a projection.
+Both preserve the signs since $CJC=-J$ and $CRC=R^{-1}$.
+In sign $s$ write $a,b$ for the dimensions at $J_d=1,-1$ respectively.
+In the original monomial basis, $J_d$ sends index $i$ to $d-i$
+with coefficient $(-1)^i$. Thus $a$ counts $0\le i<m$ with
+$(-1)^i=s$, plus one for $s=+$ and $m$ even.
+In the $v,w$ basis $P$ retains $i\equiv m\bmod3$, so its rank
+in this sign is $t=\lfloor m/3\rfloor+[s=+]$.
+Intersecting the two eigenspaces with $\ker P$ justifies removing
+$(X+1)^{a-t}(X-1)^{b-t}$.
+
+For each of the resulting 1992 monic integer polynomials of degree
+$k$, start with possible proper factor degrees $1,\ldots,\lfloor k/2\rfloor$.
+At each successive prime starting with 1000003, factor modulo the
+prime and retain only subset sums of degrees, counting multiplicity.
+A rational factorization would give a monic integer factor in this
+range by Gauss's lemma, and its degree would survive every test.
+All lists emptied. Within each parity the first-prime coefficient
+lists differ from one another and from the initial factors (different
+hashes suffice to prove inequality). Thus each step adds exactly two
+distinct irreducibles through rank 1000. The same computation excludes
+any extra occurrence of 3 through odd rank 999.
+
+\paragraph{Reproducibility.}
+The code uses Hessenberg similarity reduction and the leading principal
+minor recurrence, followed by FLINT factorization. For the given bounds
+each unreduced sum is below $502(1100000)^2<2^{50}$.
+Binary64 represents these integers exactly. For integer $a$ in this
+range the exact $(a+1/2)/p$ is at least $1/(2p)$ from an integer.
+The product using a rounded reciprocal and one rounded multiplication
+has absolute error below $3\cdot 2^{-53}2^{50}/p<1/(2p)$.
+Use round-to-nearest without fast math. The companion scripts include
+independent direct matrix checks and an integer check of the valuation
+claims. The Lean file checks only the modular kernel implication in
+Theorem 2. Neither the full argument nor the computation is formalized.
+
+\paragraph{Sources and disclosure.}
+R. Marczinzik, \href{https://mathoverflow.net/questions/369515}{MathOverflow 369515};
+\href{https://lefttosolve.com/p/mo-369515}{Left to Solve, MO-369515},
+including earlier block reductions and modular tests.
+OpenAI Codex assisted with the mathematical arguments, writing,
+programming and verification. This is a working note without external review.
+\end{document}

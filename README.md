@@ -2,6 +2,25 @@
 
 Iliya Ravesh · December 2026
 
+## Odd blocks and a finite extension
+
+[Working note](paper/OddBlocks.pdf) · [LaTeX](OddBlocks.tex) · [Lean congruence lemma](OddKernel.lean) · [Computation log](degrees.txt)
+
+For odd symmetric powers, opposite intrinsic interchange signs have disjoint nonzero spectra, even across different degrees. In degree $d=3 \pmod 4$ the note determines the 2-adic valuations after translation by 3, excluding the eigenvalue 3. For $d=1 \pmod 4$ above 1 the possible multiplicity of 3 is bounded by $\lfloor d/12\rfloor$. The general factor count and odd Catalan multiplicity are still open in this work.
+
+The modular degree test used by @sunidhiashtekar through 801 on the [Left to Solve desk](https://lefttosolve.com/p/mo-369515) gives the conjectured factor count through rank 1000 here. Each line records the degree of the symmetric power, sign, residual degree, SHA-256 of the ascending coefficient list modulo 1000003 and number of primes used. The log alone does not establish irreducibility. Regenerate it with Python, python-flint 0.9.0 and a C++ compiler on Linux. Keep Python assertions enabled.
+
+```sh
+g++ -O3 -march=native -ffp-contract=off -fno-trapping-math -shared -fPIC hessenberg.cpp -o h.so
+python certify.py 5 1000 1 > regenerated.txt
+python audit.py regenerated.txt > ordered.txt
+diff degrees.txt ordered.txt
+python crosscheck.py
+python valuations.py
+```
+
+The last two scripts independently check both signs at the first prime for degrees 1–38, 801, 802, 999 and 1000, and the valuation predictions over the integers for odd degrees through 101. The Lean 4.33.1 file checks the local modular kernel argument only. The note is AI-assisted and has not undergone external review.
+
 ## Question 1 — lower bound for all ranks
 
 [Read the new note](paper/FactorGrowth.pdf) · [Source](FactorGrowth.tex) · [Lean lemmas](Bounds.lean) · [Exact base cases](exact.txt)
