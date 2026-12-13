@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{An obstruction to reciprocal splitting in even Boolean incidence blocks}
+\author{Iliya Ravesh}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The even Pascal blocks in MathOverflow 369515 give residual polynomials
+of the form $X^t h(X+2/X)$. We separate the two signs $2$-adically
+and give a periodic obstruction to factoring a residual into two
+rational halves exchanged by $X\mapsto2/X$. A finite computation
+proves this obstruction applies for both signs whenever
+$3\le m<14\,035\,893\,164\,092\,800$ in degree $2m$, and outside 80
+explicit residue-sign pairs in a common period thereafter.
+The result leaves irreducibility of $h$ open. It is not a verification
+of the full factor count in this range.
+\end{abstract}
+\section{Setup and the remaining algebraic alternatives}
+For $G$ a two by two matrix let $G_d$ act on degree $d$ products
+of column vectors. Put
+\[
+ U=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad
+ C=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad R=JU .
+\]
+For $d=2m$ write $A=U_d+(U^\top)_d$ and restrict to the
+$C_d$-eigenspace of sign $s$. We recall the even compression
+from the \href{https://lefttosolve.com/p/mo-369515}{MO-369515 desk}
+(rank-801 report by @sunidhiashtekar). Let $P=(I+R_d+R_d^2)/3$.
+Then $P^2=P$, $J_d^2=I$, $A=J_d(3P-I)$ and both operators preserve
+the sign. Let $a,b$ be the dimensions at $J_d=+1,-1$ in this sign,
+$t=\operatorname{rank}P=\lfloor m/3\rfloor+[s=1]$.
+Writing $P=EF$, $FE=I_t$, set
+\[
+ h(Y)=\det(YI_t-3FJ_dE),\qquad B_{m,s}(X)=X^t h(X+2/X).
+\]
+For $m\ge3$ the sign characteristic polynomial is
+\[
+ (X+1)^{a-t}(X-1)^{b-t} B_{m,s}(X).
+\]
+Indeed factor out $XI+J_d$ and use the determinant lemma with
+$(XI+J_d)^{-1}J_d=(XJ_d-I)/(X^2-1)$.
+Here $a$ counts $0\le i<m$ with $(-1)^i=s$, plus one for $m$
+even and $s=1$, by reversal of monomials. This gives $a,b\ge t$.
+Thus $B_{m,s}$ is monic integral, and so is $h$ by successively
+subtracting the leading terms in the basis $X^t(X+2/X)^j$.
+
+For a monic polynomial $g$ of degree $l$ with nonzero constant term
+put $g^\#=X^l g(2/X)/g(0)$. Call $B=gg^\#$ over $\Q$ a
+\emph{reciprocal splitting}. If $h$ is irreducible and $B$ is reducible,
+then such a splitting is necessary. Indeed, for a root $\theta$ of $h$,
+each root $\beta$ of $X^2-\theta X+2$ generates a field containing
+$\Q(\theta)$. If the quadratic is irreducible over that field of
+$\theta$, the tower law gives degree $2t$. Otherwise choose a root in
+$\Q(\theta)$ and take its minimal polynomial $g$ of degree $t$.
+Conjugating the pair $\beta,2/\beta$ gives $B=gg^\#$.
+
+\section{A uniform obstruction at 2}
+\begin{theorem}
+In degree $2m$ the two residuals have disjoint spectra.
+A reciprocal splitting of $B_{m,s}$ requires
+\[
+ \lfloor(m+3)/6\rfloor\equiv0\pmod2.
+\]
+This excludes such splitting for both signs when $m$ is $3,4,5,6,7,8$ modulo 12.
+\end{theorem}
+\begin{proof}
+Let $z^2=-3$, $\lambda=(1+z)/2$, $v=(1,-\lambda)^\top$ and $w=Cv$.
+In this basis $R$ is diagonal with entries $\lambda,\lambda^{-1}$
+and $JC=z^{-1}T$ with
+$T=\left(\begin{smallmatrix}1&-2\\2&-1\end{smallmatrix}\right)$.
+Hence $P$ selects indices $i=m-3k$ in $v^{d-i}w^i$, $|k|\le m/3$.
+Fold by reversal, retaining $k>0$ and also $k=0$ for $s=1$.
+This proves the rank formula. On this basis $3FJ_dE$ is the folded
+principal submatrix of $3s(-3)^{-m}T_d$. A noncentral column $i$
+is replaced by column $i$ plus $s$ times column $d-i$.
+Since
+\[
+ (T_d)_{ij}=(-1)^j[u^i](1+2u)^{d-j}(2+u)^j,
+\]
+entries are divisible by $2^{|i-j|}$. All off-diagonal and reflected
+terms disappear modulo 8. The diagonal is
+$(-1)^i(1+4i(d-i))$, hence 1 for even $i$ and 3 for odd $i$ modulo 8.
+Including the scalar, the residues for even and odd $k$ respectively
+are $3c,c$ where $c=s(-1)^m$.
+
+Each eigenvalue $\theta$ is congruent to one of these two residues
+modulo $8\mathcal O$, where $\mathcal O$ is the valuation ring of
+$\overline{\Q}_2$: use a largest-coordinate row of an eigenvector
+in the 2-adic absolute value. The counts are $e,t-e$ respectively, with $e=\lfloor m/6\rfloor+[s=1]$.
+Indeed subtract $cI$ and divide by 2, then reduce the characteristic
+polynomial modulo 2. For opposite signs the residue sets are disjoint,
+and $\beta$ determines $\theta=\beta+2/\beta$.
+
+The roots of each quadratic have valuations 0 and 1 since their sum
+is a unit and their product is 2. For the unit root $u$ one has
+$\theta=u+2/u$ and $u\equiv\theta\bmod2\mathcal O$.
+In fact $u\equiv\theta-2/\theta\bmod4\mathcal O$, so $u$ is odd
+rational modulo $4\mathcal O$ and $u^2\equiv1\bmod8\mathcal O$.
+Consequently $\theta\equiv3u\bmod8\mathcal O$, giving
+$u\equiv3\theta\bmod8\mathcal O$.
+The other root divided by 2 is $1/u$ with the same residue.
+In a splitting, $g$ selects one member per pair counting
+multiplicities, since the multiplicities of a pair in $g$ sum to
+the multiplicity of its $\theta$ in $h$. Both monic factors are
+integral, and their constants multiply to $2^t$. Thus the product
+of selected roots divided by its power of 2 is $\pm1$.
+Modulo 8 this gives $(3c)^t3^e\equiv\pm1$, forcing $t+e$ even since 3 is not $\pm1$ modulo 8. Now $t-e=\lfloor(m+3)/6\rfloor$.
+\end{proof}
+
+\section{A periodic sieve using only odd primes}
+For an odd prime $p$, let $V_m(s)$ record the parity of each monic
+irreducible factor $f=f^\#$ with nonzero constant coefficient in the
+sign characteristic polynomial of $A$ modulo $p$. We regard these
+records as vectors over $\mathbb F_2$. Neither $X-1$ nor $X+1$ is
+fixed by $\#$. A reciprocal splitting forces $V_m(s)=0$: both
+factors $g,g^\#$ have integral coefficients with constant terms
+units at $p$, so that reduction preserves the involution and any
+fixed irreducible occurs with even multiplicity.
+In particular a nonzero record certifies the presence of at least
+one rational irreducible fixed by $\#$ with odd multiplicity.
+Indeed the nonfixed rational factors of the self-reciprocal $B$
+occur in matched pairs, which give zero records.
+
+\begin{lemma}
+Set $u=(p+1)/2$, $v=(p-1)/2$. The pair of records has period
+dividing $N_p=2u\,\operatorname{lcm}(2,v)$ in $m$.
+\end{lemma}
+\begin{proof}
+Realize the symmetric power as binary forms of degree $2m$ with
+action $f(x)\mapsto f(G^\top x)$. Evaluate on representatives of
+the $p+1$ projective points over $\mathbb F_p$. For $m\ge u$ the
+kernel is multiplication by
+$D=X^pY-XY^p$ on forms of degree $2(m-u)$: vanishing at each point
+is divisibility by its corresponding linear factor. Dimension
+count gives surjectivity. Under $G$ this $D$ transforms by
+$\det G$. The two shears therefore preserve the action on the
+kernel while interchange reverses its sign. On the quotient, if
+$G^\top x=c y$ for chosen representatives, the new value at $x$ is
+$c^{2m}$ times the old value at $y$. Thus the quotient depends only
+on $m\bmod v$. Splitting into signs is exact as $p$ is odd.
+Multiplying characteristic polynomials gives
+\[
+ V_m(s)=V_{m-u}(-s)+Q_{m\bmod v}(s)
+ \qquad (m\ge u),
+\]
+where $Q$ records the quotient. Over $\operatorname{lcm}(2,v)$
+steps of length $u$ the sign and the quotient indices return to
+their starting values. Repeating this sequence adds the same
+vector twice, hence zero.
+\end{proof}
+
+\begin{theorem}[Finite computation with periodic conclusion]
+Let $L=613\,368\,531\,270\,855\,360$. For $m\ge3$, reciprocal
+splitting is impossible unless $(m\bmod L,s)$ is one of the 80
+rows of \texttt{exceptions.txt}. In particular it is impossible
+in both signs for $3\le m<14\,035\,893\,164\,092\,800$.
+Outside the list, $B_{m,s}$ is irreducible over $\Q$ if and only
+if $h$ is irreducible over $\Q$.
+\end{theorem}
+\begin{proof}
+Start with both signs at all residues modulo 12, without imposing
+any test at 2. For each odd prime through 97, replace the current
+period $l$ by $l'=\operatorname{lcm}(l,N_p)$. Lift each retained
+residue $r$ to $r+jl$, $0\le j<l'/l$, keeping precisely the lifts
+with zero record for their sign. The lemma proves by induction
+that this tests all integers. Selected intermediate outputs are
+\[
+\begin{array}{r|r|r}
+ p&l'&\text{surviving pairs}\\\hline
+31&221760&8\\
+73&2137172582825280&144\\
+79&2137172582825280&80\\
+97&613368531270855360&80
+\end{array}
+\]
+The first five rows are
+\[(0,-1),(0,1),(1,-1),(2,-1),(14035893164092800,-1).\]
+The equivalence follows from Section 1, since a factorization of
+$h$ also lifts directly to one of $B$.
+\end{proof}
+
+\paragraph{Reproduction and scope.}
+Run \texttt{python sieve.py} and \texttt{python projective.py}
+with python-flint 0.9.0 and assertions enabled. Compare
+\texttt{second.txt} and \texttt{exceptions.txt} as unordered sets.
+The first computes the quotient records by subtraction from two
+ordinary sign records. The second constructs the projective
+action explicitly, using the sign equation to eliminate one
+coordinate per two-point interchange orbit. Both use FLINT
+for finite-field characteristic polynomials and factorization.
+The listed pairs are inconclusive, not examples of splitting.
+In fact no finite collection of these odd-prime parity tests can
+eliminate all degrees: at $m=0$ the minus space is zero, and its
+records recur at every multiple of the common period.
+The same holds after imposing Theorem 1 by taking multiples of 12.
+The tests say nothing decisive about further factorization of
+$h$ itself or about the general odd-degree problem.
+
+\paragraph{Context and disclosure.}
+See R. Marczinzik, \href{https://mathoverflow.net/questions/369515}
+{MathOverflow 369515}, and the companion note \emph{Arithmetic
+separation of odd Pascal blocks} for the Boolean decomposition.
+OpenAI Codex assisted in deriving, writing and checking this
+working note. The computations are reproducible scripts, not
+Lean proofs. No external review is claimed.
+\end{document}

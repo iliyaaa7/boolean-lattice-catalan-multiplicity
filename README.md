@@ -2,6 +2,14 @@
 
 Iliya Ravesh · December 2026
 
+## Reciprocal splitting in even degrees
+
+[Working note](paper/EvenSieve.pdf) · [LaTeX](EvenSieve.tex) · [Sieve](sieve.py) · [Projective check](projective.py) · [Unresolved residue-sign pairs](exceptions.txt)
+
+For even Pascal degree $2m$ the residual is $X^t h(X+2/X)$. The note rules out splitting into two rational halves exchanged by $X\mapsto 2/X$ for both signs throughout $3\le m<14035893164092800$, and for all ranks outside 80 residue-sign pairs modulo 613368531270855360. This leaves the irreducibility of $h$ unresolved. **The verified full factor-count range remains 0–1000.**
+
+To reproduce the parity sieve, run `python sieve.py` and `python projective.py` with python-flint 0.9.0 and assertions enabled. Compare the sorted lines of `second.txt` and `exceptions.txt`. Each line contains the residue of $m$ and the intrinsic sign. Both programs use only odd primes through 97. The note gives a separate argument at 2.
+
 ## Odd blocks and a finite extension
 
 [Working note](paper/OddBlocks.pdf) · [LaTeX](OddBlocks.tex) · [Lean congruence lemma](OddKernel.lean) · [Computation log](degrees.txt)
